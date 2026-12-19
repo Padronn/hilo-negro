@@ -3,7 +3,8 @@
 ## Production and pull requests
 
 - GitHub Pages publishes the root of `main` at `www.hilonegro.com.mx`, as configured in `CNAME`. Merging into `main` deploys the production site.
-- Every PR is **Red** and requires human review. Only JP merges. Agents must never push to `main`, merge a PR, or deploy the site.
+- Every PR is **Red** and requires human review. Agents may merge a PR after JP approves that PR and the verification below and any required CI checks pass. Never push directly to `main` or deploy outside GitHub Pages.
+- After merging, verify the published pages at `www.hilonegro.com.mx` and report the result.
 - Work on a `codex/<task>` branch and open a draft PR after saving the verification evidence below. State in the PR that it is Red because merging deploys production.
 - Keep secrets out of Git, PR text, logs and chat. Never commit credentials, tokens, private keys, or files containing them.
 
