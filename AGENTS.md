@@ -18,7 +18,7 @@
 ## Content rules
 
 - Never leave `[PENDIENTE]` in published site content.
-- Get JP’s explicit approval before editing `/privacidad`, `/terminos`, `/eliminar-cuenta`, or any legal text. Responsible party is **HN PIZZERIA VALLE**, RFC `HPV260908IQ0`, Parque Vía 198, Col. Cuauhtémoc, C.P. 06500, CDMX.
+- Get JP’s explicit approval before editing `/privacidad`, `/terminos`, `/eliminar-cuenta`, or any legal text. Responsible party is **HN PIZZERIA VALLE**, RFC `HPV260908IQ0`, Calle Francisco I. Madero 107, C, Tlalpan, C.P. 14000, CDMX.
 - Paquetes Navideños 2026 are valid November 23 through December 23, 2026, inclusive. The packages and their navigation links must automatically hide at 00:00 on December 24, 2026 in `America/Mexico_City`.
 - Tlalpan abre el domingo de 12:00 PM a 11:00 PM. All other operating branches close Sundays at 9:00 PM. Get JP’s approval before changing any hours.
 - Match menu copy and prices to the corresponding menu PDF. Reproduce the PDF’s spelling exactly, including typographical errors.
