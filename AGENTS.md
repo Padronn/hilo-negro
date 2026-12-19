@@ -3,7 +3,8 @@
 ## Production and pull requests
 
 - GitHub Pages publishes the root of `main` at `www.hilonegro.com.mx`, as configured in `CNAME`. Merging into `main` deploys the production site.
-- Every PR is **Red** and requires human review. Only JP merges. Agents must never push to `main`, merge a PR, or deploy the site.
+- Every PR is **Red** and requires human review. Agents may merge a PR after JP approves that PR and the verification below and any required CI checks pass. Never push directly to `main` or deploy outside GitHub Pages.
+- After merging, verify the published pages at `www.hilonegro.com.mx` and report the result.
 - Work on a `codex/<task>` branch and open a draft PR after saving the verification evidence below. State in the PR that it is Red because merging deploys production.
 - Keep secrets out of Git, PR text, logs and chat. Never commit credentials, tokens, private keys, or files containing them.
 
@@ -18,7 +19,7 @@
 ## Content rules
 
 - Never leave `[PENDIENTE]` in published site content.
-- Get JP’s explicit approval before editing `/privacidad`, `/terminos`, `/eliminar-cuenta`, or any legal text. Responsible party is **HN PIZZERIA VALLE**, RFC `HPV260908IQ0`, Parque Vía 198, Col. Cuauhtémoc, C.P. 06500, CDMX.
+- Get JP’s explicit approval before editing `/privacidad`, `/terminos`, `/eliminar-cuenta`, or any legal text. Responsible party is **HN PIZZERIA VALLE**, RFC `HPV260908IQ0`, Calle Francisco I. Madero 107, C, Tlalpan, C.P. 14000, CDMX.
 - Paquetes Navideños 2026 are valid November 23 through December 23, 2026, inclusive. The packages and their navigation links must automatically hide at 00:00 on December 24, 2026 in `America/Mexico_City`.
 - Tlalpan abre el domingo de 12:00 PM a 11:00 PM. All other operating branches close Sundays at 9:00 PM. Get JP’s approval before changing any hours.
 - Match menu copy and prices to the corresponding menu PDF. Reproduce the PDF’s spelling exactly, including typographical errors.
