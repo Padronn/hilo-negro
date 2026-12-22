@@ -1,0 +1,18 @@
+# GitHub Pages publica este sitio con Jekyll desde la raíz de main.
+# No agregar .nojekyll: Jekyll tiene que seguir activo para que exclude
+# deje fuera del sitio en vivo la documentación y los scripts internos.
+#
+# En Jekyll 3 (el de GitHub Pages) exclude reemplaza la lista predeterminada,
+# así que se conservan también las exclusiones habituales de Jekyll.
+exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - README.md
+  - scripts
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/

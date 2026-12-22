@@ -59,8 +59,8 @@ async function capture() {
   const page = (method, params) => send(method, params, sessionId);
   await page("Page.enable");
   for (const [width, height] of [[1280, 900], [390, 844]]) {
-    await page("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
-    for (const [name, route] of [["inicio", "/"], ["menu", "/menu/"]]) {
+    await page("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 800 });
+    for (const [name, route] of [["inicio", "/"], ["menu", "/menu/"], ["no-encontrada", "/404.html"], ["no-encontrada-anidada", "/foo/bar/baz"]]) {
       const url = origin + route;
       const navigation = await page("Page.navigate", { url });
       if (navigation.errorText) throw new Error(url + " " + navigation.errorText);
@@ -78,6 +78,16 @@ async function capture() {
       }
       if (!layout || layout.url !== url || layout.ready !== "complete" || layout.width !== width) {
         throw new Error("Expected a loaded " + width + " px viewport at " + url + ", got " + JSON.stringify(layout));
+      }
+      if (name.indexOf("no-encontrada") === 0) {
+        const check = await page("Runtime.evaluate", {
+          expression: "({css: !!document.querySelector('link[href=\"/css/hilo.css\"]').sheet, heading: document.querySelector('h1') && document.querySelector('h1').textContent, home: !!document.querySelector('a[href=\"/\"]'), menu: !!document.querySelector('a[href=\"/menu/\"]'), branches: !!document.querySelector('a[href=\"/#sucursales\"]')})",
+          returnByValue: true,
+        });
+        const info = check.result.value || {};
+        if (!info.css || info.heading !== "Página no encontrada" || !info.home || !info.menu || !info.branches) {
+          throw new Error("404 page failed asset or link checks at " + url + ": " + JSON.stringify(info));
+        }
       }
       const { data } = await page("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
       const png = Buffer.from(data, "base64");
