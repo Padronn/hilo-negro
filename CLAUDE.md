@@ -6,7 +6,7 @@ Follow [AGENTS.md](AGENTS.md) for current repository instructions.
 
 ## What this is
 
-Marketing site for Hilo Negro, a pizzeria chain in Mexico City. It's a single static page (`index.html`, Spanish, `lang="es"`) served by **GitHub Pages** from the `main` branch root, on the custom domain in `CNAME` (`www.hilonegro.com.mx`). A push to `main` deploys.
+Marketing site for Hilo Negro, a pizzeria chain in Mexico City. GitHub Pages publishes `main` with Jekyll on the custom domain in `CNAME` (`www.hilonegro.com.mx`). A push to `main` deploys. `_config.yml` excludes internal docs and `scripts/` from the live site; do not add `.nojekyll`.
 
 There is no build step, no package manager, no tests and no JavaScript. To preview, open `index.html` in a browser or serve the folder:
 

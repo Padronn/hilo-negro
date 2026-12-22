@@ -2,7 +2,7 @@
 
 ## Production and pull requests
 
-- GitHub Pages publishes the root of `main` at `www.hilonegro.com.mx`, as configured in `CNAME`. Merging into `main` deploys the production site.
+- GitHub Pages publishes `main` at `www.hilonegro.com.mx`, as configured in `CNAME`. Merging into `main` deploys the production site. Pages builds the site with Jekyll. `_config.yml` `exclude` keeps internal files off the live site, including `AGENTS.md`, `CLAUDE.md`, `README.md`, and `scripts/`. Do not add `.nojekyll`; that would skip Jekyll and publish those files again. Public pages, assets, PDFs, `CNAME`, and routes stay at the site root. `404.html` is the custom not-found page and must use root-relative paths that start with `/`.
 - Every PR is **Red** and requires human review. Agents may merge a PR after JP approves that PR and the verification below and any required CI checks pass. Never push directly to `main` or deploy outside GitHub Pages.
 - After merging, verify the published pages at `www.hilonegro.com.mx` and report the result.
 - Work on a `codex/<task>` branch and open a draft PR after saving the verification evidence below. State in the PR that it is Red because merging deploys production.
@@ -10,7 +10,7 @@
 
 ## Site structure and editing
 
-- This is a static Spanish-language site with no build step or package manager. The homepage is `index.html` and the full menu is at `menu/index.html`.
+- This is a static Spanish-language site with no package manager. GitHub Pages runs the Jekyll build. The homepage is `index.html`, the full menu is at `menu/index.html`, and unknown URLs use `404.html`.
 - The site uses Tailwind 2.2.19 from a CDN, Font Awesome 6, and Montserrat. Use utility classes available in the shipped Tailwind stylesheet. There is no Tailwind config or JIT. Shared styles live in `css/hilo.css`, with additional inline styles on the pages. The mobile navigation and image viewer use `js/nav.js` and `js/visor.js`.
 - Preserve the fixed navigation and section anchors when editing the homepage, including `#inicio`, `#promociones`, `#paquetes`, `#menu`, `#sucursales`, `#reservaciones`, and `#reseñas`. The hero background is set in CSS on `.hero-image`. Site images live in `images/`. Follow the existing paths and filename conventions.
 - Reuse the markup of an adjacent card or section when editing repeated content. The homepage links to previews in the full menu. The menu page includes images and links to the PDFs in `menu/`.
